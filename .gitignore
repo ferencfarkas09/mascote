@@ -1,0 +1,12 @@
+node_modules/
+dist/
+demo/dist/
+coverage/
+*.tgz
+*.log
+.DS_Store
+.claude/
+.token-optimizer/
+.expo/
+examples/expo/ios/
+examples/expo/android/

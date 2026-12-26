@@ -1,0 +1,11 @@
+{
+  "expo": {
+    "name": "Mascote",
+    "slug": "mascote-example",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "ios": { "supportsTablet": true, "bundleIdentifier": "io.github.ferencfarkas09.mascote" },
+    "android": { "package": "io.github.ferencfarkas09.mascote" }
+  }
+}
