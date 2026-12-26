@@ -37,7 +37,7 @@ export function Messages({ text, locale }: { text: Text; locale: Locale }) {
   const change = (id: number, edit: Partial<TimedMessage>) => setLines((current) => current.map((item) => (item.id === id ? { ...item, ...edit } : item)));
 
   return (
-    <section className="sun">
+    <section className="sun" id="messages">
       <h2 className="big">{copy.title}</h2>
       <p className="intro">{copy.intro}</p>
       <div className="columns uneven">

@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Mascote } from 'mascote';
 import type { Locale } from 'mascote';
+import { Code } from './Code';
 import type { Text } from './text';
 
 type Values = Record<'name' | 'email' | 'phone' | 'seats', string>;
@@ -35,9 +36,14 @@ export function FormDemo({ text, locale }: { text: Text; locale: Locale }) {
   );
 
   return (
-    <section className="rose">
+    <section className="rose" id="form">
+      <div className="pitch">
+        <h2 className="big">{copy.heading}</h2>
+        <p className="intro">{copy.how}</p>
+        <Code text={text} code={'<Mascote mode="form" errors={errors} />'} />
+      </div>
       <form className="card" noValidate onSubmit={(event) => { event.preventDefault(); setSent(true); }}>
-        <h2 className="big">{copy.title}</h2>
+        <h3 className="form-title">{copy.title}</h3>
         <p className="intro">{copy.intro}</p>
         {field('name', { autoComplete: 'off' })}
         {field('email', { type: 'email', autoComplete: 'off' })}
@@ -48,7 +54,7 @@ export function FormDemo({ text, locale }: { text: Text; locale: Locale }) {
           <span role="status">{sent && (count ? copy.left(count) : copy.done)}</span>
         </div>
       </form>
-      <Mascote mode="form" character="hopp" errors={errors} size={112} />
+      <Mascote mode="form" character="hopp" errors={errors} size={112} zIndex={10} />
     </section>
   );
 }

@@ -11,6 +11,8 @@
 <p align="center"><strong>Give your app a friendly face.</strong><br>
 One tag for React, React Native, Node and plain HTML.</p>
 
+<p align="center"><a href="https://ferencfarkas09.github.io/mascote/"><strong>Try it live: dress up a character and copy the code</strong></a></p>
+
 <p align="center">
   <img src="docs/live/miu.svg" width="120" alt="Miu the cat, waving">
   <img src="docs/live/bip.svg" width="120" alt="Bip the robot, smiling">

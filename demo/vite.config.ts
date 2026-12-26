@@ -1,10 +1,24 @@
+import { readFileSync } from 'node:fs';
 import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vite';
 
 export default defineConfig({
   root: new URL('.', import.meta.url).pathname,
   base: './',
-  plugins: [react()],
+  plugins: [
+    react(),
+    {
+      name: 'preview-picture',
+      generateBundle() {
+        this.emitFile({ type: 'asset', fileName: 'mascote.png', source: readFileSync(new URL('../docs/hero.png', import.meta.url)) });
+      },
+    },
+  ],
   // The demo runs on the source, so changes show up right away.
-  resolve: { alias: { mascote: new URL('../src/react/index.ts', import.meta.url).pathname } },
+  resolve: {
+    alias: {
+      'mascote/node': new URL('../src/node/index.ts', import.meta.url).pathname,
+      mascote: new URL('../src/react/index.ts', import.meta.url).pathname,
+    },
+  },
 });

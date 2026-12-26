@@ -86,7 +86,7 @@ try {
   for (const [name, [width, height, section, act]] of scenes) {
     const tab = await chrome.open(width, height);
     await tab.show(server.resolvedUrls.local[0]);
-    await tab.run(`document.querySelector('.top button').click(); await new Promise((r) => setTimeout(r, 400)); ${act}`);
+    await tab.run(`document.querySelector('.top button').click(); document.head.insertAdjacentHTML('beforeend', '<style>.top, .pitch { display: none !important } .rose { justify-content: center } .rose form { flex: 0 1 660px }</style>'); await new Promise((r) => setTimeout(r, 400)); ${act}`);
     await sleep(1_400);
     const clip = section && (await tab.run(`const box = document.querySelector('${section}').getBoundingClientRect(); return { x: 0, y: Math.ceil(box.top + scrollY) + 1, width: ${width}, height: Math.floor(Math.min(box.height, 860)) - 2 };`));
     await tab.save(docs + name, clip || undefined);

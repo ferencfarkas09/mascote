@@ -2,8 +2,17 @@ import type { CharacterGroup, Day, Locale, Mood, Position } from 'mascote';
 
 const en = {
   language: 'Language',
-  title: 'Eighty characters, one tag.',
+  menu: 'On this page',
+  nav: { studio: 'Studio', form: 'Forms', messages: 'Texts', peek: 'Drop-ins' },
+  title: ['Eighty characters,', 'one tag.'],
+  pitch: 'Friendly figures that greet your visitors, cheer them on and point at the form field they missed. For React, React Native, Node and plain HTML.',
+  source: 'Source on GitHub',
+  by: 'Made by',
+  crowd: { hello: (name: string) => `Hi, I am ${name}!`, picked: (name: string) => `${name} it is! Dress me up below.`, pause: 'Pause', play: 'Play' },
+  studio: 'Make one your own',
   intro: 'Pick a character, set its colours, its mood, and whether it is 2D or 3D. The code keeps up.',
+  surprise: 'Surprise me',
+  platform: 'Platform',
   look: 'Look',
   body: 'Body colour',
   anyBody: 'Any body',
@@ -22,6 +31,8 @@ const en = {
   } satisfies Record<Mood, string>,
   colours: ['Sun', 'Orange', 'Pepper', 'Rose', 'Violet', 'Blue', 'Teal', 'Midnight'],
   form: {
+    heading: 'It shows where the problem is',
+    how: 'Press the button. The e-mail address has no @ and the phone number is missing, so the bunny walks over and helps. Fix the field, and it moves on to the next one.',
     title: 'Pottery for beginners', intro: 'Book a seat at the Saturday workshop. Clay and aprons are on us.',
     name: 'Name', email: 'E-mail', phone: 'Phone', seats: 'How many seats?', submit: 'Book my seat',
     left: (count: number) => (count === 1 ? '1 field to fix.' : `${count} fields to fix.`), done: 'Booked. See you on Saturday!',
@@ -38,13 +49,26 @@ const en = {
     title: 'Or it just drops by', intro: 'It peeks in at the bottom of the page, says a few words and leaves. As often as you like.',
     position: 'Position', positions: { left: 'Left', center: 'Centre', right: 'Right' } satisfies Record<Position, string>, now: 'Drop by now',
   },
+  closing: {
+    title: 'Free, open and yours to use', text: 'Mascote is open source under the MIT licence. Use it in anything you build. If your favourite character is missing, open an issue and ask for it.',
+    npm: 'Package on npm', issues: 'Report a bug or ask for a character', more: 'More from Ferenc Farkas', licence: 'MIT licence', bye: 'Thanks for dropping by!',
+  },
   week: { mon: 'Monday', tue: 'Tuesday', wed: 'Wednesday', thu: 'Thursday', fri: 'Friday', sat: 'Saturday', sun: 'Sunday' } satisfies Record<Day, string>,
 };
 
 const hu: typeof en = {
   language: 'Nyelv',
-  title: 'Nyolcvan figura, egy tag.',
+  menu: 'Ezen az oldalon',
+  nav: { studio: 'Stúdió', form: 'Űrlapok', messages: 'Szövegek', peek: 'Beköszönés' },
+  title: ['Nyolcvan figura,', 'egy tag.'],
+  pitch: 'Barátságos figurák, amelyek köszöntik a látogatóidat, szurkolnak nekik, és megmutatják a kihagyott űrlapmezőt. Reacthez, React Native-hoz, Node-hoz és sima HTML-hez.',
+  source: 'Forráskód a GitHubon',
+  by: 'Készítette:',
+  crowd: { hello: (name) => `Szia, ${name} vagyok!`, picked: (name) => `${name} vagyok. Lent átöltöztethetsz!`, pause: 'Szünet', play: 'Indítás' },
+  studio: 'Szabd magadra',
   intro: 'Válassz figurát, állítsd be a színeit, a hangulatát, és hogy 2D vagy 3D legyen. A kód közben magától frissül.',
+  surprise: 'Lepj meg',
+  platform: 'Platform',
   look: 'Hatás',
   body: 'Testszín',
   anyBody: 'Egyedi test',
@@ -63,6 +87,8 @@ const hu: typeof en = {
   },
   colours: ['Nap', 'Narancs', 'Paprika', 'Rózsa', 'Lila', 'Kék', 'Türkiz', 'Éjfél'],
   form: {
+    heading: 'Megmutatja, hol a hiba',
+    how: 'Nyomd meg a gombot. Az e-mail-címből hiányzik a @, a telefonszám pedig üres, ezért a nyuszi odamegy és segít. Ha kijavítod a mezőt, továbblép a következőre.',
     title: 'Korongozás kezdőknek', intro: 'Foglalj helyet a szombati műhelyre. Az agyagot és a kötényt mi adjuk.',
     name: 'Név', email: 'E-mail-cím', phone: 'Telefonszám', seats: 'Hány helyet kérsz?', submit: 'Helyet foglalok',
     left: (count) => `Még ${count} mező vár javításra.`, done: 'Megvan a helyed. Szombaton találkozunk!',
@@ -78,6 +104,10 @@ const hu: typeof en = {
   peek: {
     title: 'Vagy csak beköszön', intro: 'Felbukkan a lap alján, mond pár szót, aztán elmegy. Olyan gyakran, ahogy szeretnéd.',
     position: 'Hol', positions: { left: 'Balra', center: 'Középen', right: 'Jobbra' }, now: 'Köszönj be most',
+  },
+  closing: {
+    title: 'Ingyenes, nyílt, és bárki használhatja', text: 'A Mascote nyílt forráskódú, MIT licenccel. Használd bármiben, amit építesz. Ha hiányzik a kedvenc figurád, nyiss egy hibajegyet, és kérd bátran.',
+    npm: 'Csomag az npm-en', issues: 'Hibát jelentek vagy figurát kérek', more: 'Ferenc Farkas többi projektje', licence: 'MIT licenc', bye: 'Köszi, hogy benéztél!',
   },
   week: { mon: 'Hétfő', tue: 'Kedd', wed: 'Szerda', thu: 'Csütörtök', fri: 'Péntek', sat: 'Szombat', sun: 'Vasárnap' },
 };

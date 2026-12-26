@@ -1,14 +1,28 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import type { CSSProperties } from 'react';
 import { characterGroups, characters, Mascote } from 'mascote';
 import type { CharacterGroup, Locale, Mood } from 'mascote';
 import type { Settings } from './App';
 import { Choice } from './Choice';
+import { Code } from './Code';
+import { useInView } from './hooks';
 import type { Text } from './text';
 
 const COLOURS = ['#FFC83D', '#FF8A4C', '#E0413A', '#F7A8C4', '#8E4FD0', '#5B7CFA', '#2BB3A3', '#252B4A'];
+const PAIRS = [['#FF8A4C', '#F9597A'], ['#5B7CFA', '#FFC83D'], ['#2BB3A3', '#FF7A59'], ['#8E4FD0', '#FFB3DA'], ['#252B4A', '#7FE0C3'], ['#F7A8C4', '#7C4DFF'], ['#FFC83D', '#E0413A'], ['#E0413A', '#FFD76A'], ['#7FCB6B', '#FF8A4C']] as const;
 const POSES: Mood[] = ['wave', 'idle', 'happy', 'idle'];
 const MOODS = ['idle', 'happy', 'wave', 'worried', 'surprised', 'sleepy'] as const;
+const PLATFORMS = [['react', 'React'], ['native', 'React Native'], ['html', 'HTML'], ['node', 'Node']] as const;
+type Platform = (typeof PLATFORMS)[number][0];
+
+const oneOf = <T,>(items: readonly T[]) => items[Math.floor(Math.random() * items.length)]!;
+
+function write(platform: Platform, props: object): string {
+  const attributes = Object.entries(props).map(([name, value]) => `\n  ${name}="${value}"`).join('');
+  if (platform === 'html') return `<script type="module">\n  import 'mascote/element';\n</script>\n\n<mascote-figure${attributes}\n></mascote-figure>`;
+  if (platform === 'node') return `import { renderMascote } from 'mascote/node';\n\nconst svg = renderMascote({${Object.entries(props).map(([name, value]) => `\n  ${name}: '${value}',`).join('')}\n});`;
+  return `${platform === 'native' ? '// npx expo install react-native-svg\n' : ''}import { Mascote } from 'mascote';\n\n<Mascote${attributes}\n/>`;
+}
 
 interface Props {
   text: Text;
@@ -22,23 +36,25 @@ export function Studio({ text, locale, settings, onChange }: Props) {
   const [mood, setMood] = useState<Mood>('wave');
   const [group, setGroup] = useState<CharacterGroup>('animals');
   const [all, setAll] = useState(false);
-  const [copied, setCopied] = useState(false);
+  const [platform, setPlatform] = useState<Platform>('react');
+  const [team, teamInView] = useInView<HTMLDivElement>();
   const chosen = characters.find((item) => item.id === character)!;
-  const code = `<Mascote\n  character="${character}"\n  color="${color}"\n  accent="${accent}"\n  mood="${mood}"\n  variant="${variant}"\n/>`;
+  useEffect(() => setGroup(chosen.group), [chosen]);
 
-  const copy = async () => {
-    await navigator.clipboard.writeText(code);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 1_500);
+  const surprise = () => {
+    const [body, detail] = oneOf(PAIRS);
+    onChange({ character: oneOf(characters.filter((item) => item !== chosen)).id, color: body, accent: detail });
+    setMood(oneOf(MOODS.filter((id) => id !== mood)));
   };
 
   return (
-    <section className="studio">
-      <h1>{text.title}</h1>
+    <section className="studio" id="studio">
+      <h2 className="big">{text.studio}</h2>
       <p className="intro">{text.intro}</p>
       <div className="columns">
         <div className="stage" style={{ '--tint': color } as CSSProperties}>
-          <Mascote {...settings} mood={mood} size={460} message={text.lines[mood]} follow bubbleColor="#ffffff" bubbleTextColor="#161b33" className="star" />
+          <Mascote key={character} {...settings} mood={mood} size={560} message={text.lines[mood]} follow bubbleColor="#ffffff" bubbleTextColor="#161b33" className="star pop" />
+          <button type="button" className="primary dice" onClick={surprise}>{text.surprise}</button>
         </div>
         <div className="card panel">
           <div className="row between">
@@ -61,10 +77,9 @@ export function Studio({ text, locale, settings, onChange }: Props) {
             <h3>{text.mood}</h3>
             <Choice look="chips" label={text.mood} value={mood} onChange={setMood} options={MOODS.map((id) => [id, text.moods[id]] as const)} />
           </div>
-          <div className="code">
-            <pre>{code}</pre>
-            <button type="button" onClick={copy}>{copied ? text.copied : text.copy}</button>
-          </div>
+          <Code text={text} code={write(platform, { character, color, accent, mood, variant })}>
+            <Choice label={text.platform} value={platform} onChange={setPlatform} options={PLATFORMS} />
+          </Code>
         </div>
       </div>
       <div className="row between team-head">
@@ -78,7 +93,7 @@ export function Studio({ text, locale, settings, onChange }: Props) {
         onChange={setGroup}
         options={characterGroups.map((id) => [id, text.groups[id], characters.filter((item) => item.group === id).length] as const)}
       />
-      <div className="team">
+      <div className="team" ref={team}>
         {characters.filter((item) => item.group === group).map((item, index) => {
           const paint = all ? { color, accent } : { color: item.color, accent: item.accent };
           return (
@@ -89,7 +104,7 @@ export function Studio({ text, locale, settings, onChange }: Props) {
               style={{ '--tint': paint.color } as CSSProperties}
               onClick={() => onChange({ character: item.id, ...paint })}
             >
-              <span aria-hidden="true"><Mascote character={item.id} {...paint} mood={item.id === character ? mood : POSES[index % 4]} size={124} follow /></span>
+              <span aria-hidden="true"><Mascote character={item.id} {...paint} mood={item.id === character ? mood : POSES[index % 4]} size={124} follow={teamInView} animated={teamInView} /></span>
               <strong>{item.name}</strong>
               <span>{item.kind[locale]}</span>
             </button>

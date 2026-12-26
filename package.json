@@ -20,7 +20,7 @@
   ],
   "license": "MIT",
   "author": "Ferenc Farkas <wolferi93@gmail.com> (https://github.com/ferencfarkas09)",
-  "homepage": "https://github.com/ferencfarkas09/mascote#readme",
+  "homepage": "https://ferencfarkas09.github.io/mascote/",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/ferencfarkas09/mascote.git"
@@ -113,6 +113,9 @@
     }
   },
   "devDependencies": {
+    "@fontsource-variable/bricolage-grotesque": "^6.0.0",
+    "@fontsource-variable/figtree": "^6.0.0",
+    "@fontsource/jetbrains-mono": "^6.0.0",
     "@testing-library/react": "^16.3.3",
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.4",

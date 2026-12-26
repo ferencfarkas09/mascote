@@ -1,8 +1,12 @@
 import { useEffect, useState } from 'react';
-import { MascoteProvider } from 'mascote';
+import { characters, MascoteProvider } from 'mascote';
 import type { CharacterId, Locale, Variant } from 'mascote';
-import { Choice } from './Choice';
+import { renderMascote } from 'mascote/node';
+import { Closing } from './Closing';
 import { FormDemo } from './FormDemo';
+import { Header } from './Header';
+import { Hero } from './Hero';
+import { useInView } from './hooks';
 import { Messages } from './Messages';
 import { PeekDemo } from './PeekDemo';
 import { Studio } from './Studio';
@@ -18,24 +22,44 @@ export interface Settings {
 export function App() {
   const [locale, setLocale] = useState<Locale>(navigator.language.startsWith('hu') ? 'hu' : 'en');
   const [settings, setSettings] = useState<Settings>({ character: 'miu', color: '#FF8A4C', accent: '#F9597A', variant: '3d' });
+  const [stage, atTop] = useInView<HTMLElement>();
   const text = TEXT[locale];
+  const change = (edit: Partial<Settings>) => setSettings((now) => ({ ...now, ...edit }));
 
   useEffect(() => {
     document.documentElement.lang = locale;
-  }, [locale]);
+    document.title = `Mascote: ${text.title.join(' ')}`;
+  }, [locale, text]);
+
+  // The chosen character sits in the browser tab too.
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      const icon = document.querySelector<HTMLLinkElement>('link[rel="icon"]')!;
+      icon.href = `data:image/svg+xml,${encodeURIComponent(renderMascote({ ...settings, mood: 'happy', size: 64 }))}`;
+    }, 200);
+    return () => clearTimeout(timer);
+  }, [settings]);
 
   return (
     <MascoteProvider locale={locale} variant={settings.variant}>
-      <header className="top">
-        <strong className="logo">mascote</strong>
-        <Choice label={text.language} value={locale} onChange={setLocale} options={[['en', 'English'], ['hu', 'Magyar']]} />
-      </header>
+      <Header text={text} locale={locale} settings={settings} onLocale={setLocale} />
       <main>
-        <Studio text={text} locale={locale} settings={settings} onChange={(change) => setSettings((now) => ({ ...now, ...change }))} />
+        <Hero
+          text={text}
+          variant={settings.variant}
+          stage={stage}
+          inView={atTop}
+          onPick={(character) => {
+            const { color, accent } = characters.find((item) => item.id === character)!;
+            change({ character, color, accent });
+          }}
+        />
+        <Studio text={text} locale={locale} settings={settings} onChange={change} />
         <FormDemo key={`form-${locale}`} text={text} locale={locale} />
         <Messages key={`messages-${locale}`} text={text} locale={locale} />
-        <PeekDemo text={text} settings={settings} />
+        <PeekDemo text={text} settings={settings} enabled={!atTop} />
       </main>
+      <Closing text={text} settings={settings} />
     </MascoteProvider>
   );
 }
