@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import type { CSSProperties } from 'react';
-import { characterGroups, characters, Mascote } from 'mascote';
-import type { CharacterGroup, Locale, Mood } from 'mascote';
+import { characterGroups, characters, Mascote } from 'mascote-kit';
+import type { CharacterGroup, Locale, Mood } from 'mascote-kit';
 import type { Settings } from './App';
 import { Choice } from './Choice';
 import { Code } from './Code';
@@ -19,9 +19,9 @@ const oneOf = <T,>(items: readonly T[]) => items[Math.floor(Math.random() * item
 
 function write(platform: Platform, props: object): string {
   const attributes = Object.entries(props).map(([name, value]) => `\n  ${name}="${value}"`).join('');
-  if (platform === 'html') return `<script type="module">\n  import 'mascote/element';\n</script>\n\n<mascote-figure${attributes}\n></mascote-figure>`;
-  if (platform === 'node') return `import { renderMascote } from 'mascote/node';\n\nconst svg = renderMascote({${Object.entries(props).map(([name, value]) => `\n  ${name}: '${value}',`).join('')}\n});`;
-  return `${platform === 'native' ? '// npx expo install react-native-svg\n' : ''}import { Mascote } from 'mascote';\n\n<Mascote${attributes}\n/>`;
+  if (platform === 'html') return `<script type="module">\n  import 'mascote-kit/element';\n</script>\n\n<mascote-figure${attributes}\n></mascote-figure>`;
+  if (platform === 'node') return `import { renderMascote } from 'mascote-kit/node';\n\nconst svg = renderMascote({${Object.entries(props).map(([name, value]) => `\n  ${name}: '${value}',`).join('')}\n});`;
+  return `${platform === 'native' ? '// npx expo install react-native-svg\n' : ''}import { Mascote } from 'mascote-kit';\n\n<Mascote${attributes}\n/>`;
 }
 
 interface Props {

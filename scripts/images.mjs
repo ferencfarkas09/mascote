@@ -22,7 +22,7 @@ const hero = () => page(1280, `
 <div style="position:absolute;left:64px;right:64px;top:44px;display:flex;align-items:flex-end;justify-content:space-between">
 <h1 style="font-size:176px;line-height:.86;letter-spacing:-.055em">Mascote</h1>
 <div style="width:400px"><p style="font-size:27px;font-weight:600;line-height:1.3;margin-bottom:18px">80 little characters that greet, cheer and point at the field you missed.</p>
-<code style="display:inline-block;background:#161b33;border-radius:14px;padding:12px 20px;font-size:21px">npm install mascote</code></div></div>
+<code style="display:inline-block;background:#161b33;border-radius:14px;padding:12px 20px;font-size:21px">npm install mascote-kit</code></div></div>
 <div class="row" style="position:absolute;inset:auto 20px 214px">${[['napi', 146, 'happy'], ['kocka', 138, 'idle'], ['fagyi', 146, 'happy'], ['csipi', 132, 'idle'], ['bip', 140, 'wave'], ['szuri', 146, 'wave'], ['rozi', 142, 'idle'], ['csili', 136, 'happy'], ['para', 132, 'wave']]
     .map(([id, width, mood]) => `<div style="margin:0 -2px">${figure(id, width, { mood })}</div>`).join('')}</div>
 <div class="row" style="position:absolute;inset:auto 26px 16px">${[['burgi', 172, 'happy'], ['rexi', 214, 'wave'], ['pandi', 182, 'idle'], ['miu', 226, 'wave'], ['turbi', 202, 'happy'], ['hopp', 210, 'surprised'], ['pofi', 176, 'happy']]

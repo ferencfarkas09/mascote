@@ -1,13 +1,13 @@
 import { version } from '../package.json';
 
 export const VERSION = version;
-export const INSTALL = 'npm install mascote';
+export const INSTALL = 'npm install mascote-kit';
 export const LINKS = {
   author: 'https://github.com/ferencfarkas09',
   avatar: 'https://github.com/ferencfarkas09.png?size=176',
   repo: 'https://github.com/ferencfarkas09/mascote',
   issues: 'https://github.com/ferencfarkas09/mascote/issues',
-  npm: 'https://www.npmjs.com/package/mascote',
+  npm: 'https://www.npmjs.com/package/mascote-kit',
 };
 
 export const GitHubMark = () => (

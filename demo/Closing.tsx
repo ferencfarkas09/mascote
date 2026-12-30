@@ -1,4 +1,4 @@
-import { Mascote } from 'mascote';
+import { Mascote } from 'mascote-kit';
 import type { Settings } from './App';
 import { Install } from './Code';
 import { useInView } from './hooks';

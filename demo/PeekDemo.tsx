@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { Mascote } from 'mascote';
-import type { Position } from 'mascote';
+import { Mascote } from 'mascote-kit';
+import type { Position } from 'mascote-kit';
 import type { Settings } from './App';
 import { Choice } from './Choice';
 import { Code } from './Code';

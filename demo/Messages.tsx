@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react';
-import { isLive, Mascote, pickMessage, templates } from 'mascote';
-import type { Day, Locale, TimedMessage } from 'mascote';
+import { isLive, Mascote, pickMessage, templates } from 'mascote-kit';
+import type { Day, Locale, TimedMessage } from 'mascote-kit';
 import type { Text } from './text';
 
 type Line = TimedMessage & { id: number };

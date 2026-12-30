@@ -1,8 +1,8 @@
 import { StatusBar } from 'expo-status-bar';
 import { useState } from 'react';
 import { KeyboardAvoidingView, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
-import { characters, Mascote, MascoteProvider, useMascoteField } from 'mascote';
-import type { CharacterId, Variant } from 'mascote';
+import { characters, Mascote, MascoteProvider, useMascoteField } from 'mascote-kit';
+import type { CharacterId, Variant } from 'mascote-kit';
 
 const TEAM: CharacterId[] = ['miu', 'bip', 'napi', 'fagyi', 'rexi', 'hopp', 'szuri', 'turbi'];
 

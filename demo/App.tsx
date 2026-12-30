@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
-import { characters, MascoteProvider } from 'mascote';
-import type { CharacterId, Locale, Variant } from 'mascote';
-import { renderMascote } from 'mascote/node';
+import { characters, MascoteProvider } from 'mascote-kit';
+import type { CharacterId, Locale, Variant } from 'mascote-kit';
+import { renderMascote } from 'mascote-kit/node';
 import { Closing } from './Closing';
 import { FormDemo } from './FormDemo';
 import { Header } from './Header';

@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { Mascote } from 'mascote';
-import type { Locale } from 'mascote';
+import { Mascote } from 'mascote-kit';
+import type { Locale } from 'mascote-kit';
 import { Code } from './Code';
 import type { Text } from './text';
 

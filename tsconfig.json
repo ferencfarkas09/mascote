@@ -21,10 +21,10 @@
       "node"
     ],
     "paths": {
-      "mascote": [
+      "mascote-kit": [
         "./src/react/index.ts"
       ],
-      "mascote/node": [
+      "mascote-kit/node": [
         "./src/node/index.ts"
       ]
     }

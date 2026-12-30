@@ -1,4 +1,4 @@
-import type { CharacterGroup, Day, Locale, Mood, Position } from 'mascote';
+import type { CharacterGroup, Day, Locale, Mood, Position } from 'mascote-kit';
 
 const en = {
   language: 'Language',

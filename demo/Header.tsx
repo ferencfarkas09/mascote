@@ -1,5 +1,5 @@
-import { Mascote } from 'mascote';
-import type { Locale } from 'mascote';
+import { Mascote } from 'mascote-kit';
+import type { Locale } from 'mascote-kit';
 import type { Settings } from './App';
 import { Choice } from './Choice';
 import { GitHubMark, LINKS } from './links';

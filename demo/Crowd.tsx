@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import type { CSSProperties, MouseEvent } from 'react';
-import { characters, Mascote } from 'mascote';
-import type { CharacterId, Mood, Variant } from 'mascote';
+import { characters, Mascote } from 'mascote-kit';
+import type { CharacterId, Mood, Variant } from 'mascote-kit';
 import type { Text } from './text';
 
 interface Seat {

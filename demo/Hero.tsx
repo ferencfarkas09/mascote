@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import type { RefObject } from 'react';
-import type { CharacterId, Variant } from 'mascote';
+import type { CharacterId, Variant } from 'mascote-kit';
 import { Install } from './Code';
 import { Crowd } from './Crowd';
 import { GitHubMark, LINKS } from './links';

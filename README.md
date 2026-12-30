@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <a href="https://www.npmjs.com/package/mascote"><img src="https://img.shields.io/npm/v/mascote?color=3a50cf&label=npm" alt="npm version"></a>
+  <a href="https://www.npmjs.com/package/mascote-kit"><img src="https://img.shields.io/npm/v/mascote-kit?color=3a50cf&label=npm" alt="npm version"></a>
   <a href="https://github.com/ferencfarkas09/mascote/actions/workflows/ci.yml"><img src="https://github.com/ferencfarkas09/mascote/actions/workflows/ci.yml/badge.svg" alt="CI status"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-2bb3a3" alt="MIT license"></a>
 </p>
@@ -22,11 +22,11 @@ One tag for React, React Native, Node and plain HTML.</p>
 </p>
 
 ```bash
-npm install mascote
+npm install mascote-kit
 ```
 
 ```jsx
-import { Mascote } from 'mascote';
+import { Mascote } from 'mascote-kit';
 
 <Mascote character="miu" variant="3d" message="Hi! So glad you are here." />
 ```
@@ -89,7 +89,7 @@ It peeks in at the bottom, says something and leaves. It waits while the pointer
 `messages` is a list as long as you like. Mix plain texts, timed ones and the ready-made packs:
 
 ```jsx
-import { Mascote, templates } from 'mascote';
+import { Mascote, templates } from 'mascote-kit';
 
 <Mascote
   mode="peek"
@@ -130,7 +130,7 @@ Packs: `greetings`, `cheers`, `tips` and `waiting`, in `templates.en` and `templ
 Set shared defaults once for the whole app:
 
 ```jsx
-import { MascoteProvider } from 'mascote';
+import { MascoteProvider } from 'mascote-kit';
 
 <MascoteProvider character="bip" color="#5B7CFA" variant="3d" locale="en">
   <App />
@@ -160,10 +160,10 @@ Use the name under each figure as `character`, or `"random"` for a surprise. The
 
 | Where | Import | Also needed |
 | --- | --- | --- |
-| React, Next.js, Remix | `mascote` | React 18 or newer |
-| React Native, Expo | `mascote` | `react-native-svg` |
-| Node and other JavaScript runtimes | `mascote/node` | nothing |
-| HTML, Vue, Svelte, Angular | `mascote/element` | nothing |
+| React, Next.js, Remix | `mascote-kit` | React 18 or newer |
+| React Native, Expo | `mascote-kit` | `react-native-svg` |
+| Node and other JavaScript runtimes | `mascote-kit/node` | nothing |
+| HTML, Vue, Svelte, Angular | `mascote-kit/element` | nothing |
 
 ### React Native
 
@@ -179,7 +179,7 @@ The tag is the same. Two things are different:
 - Native fields have no names, so tell the figure where they are:
 
 ```jsx
-import { Mascote, useMascoteField } from 'mascote';
+import { Mascote, useMascoteField } from 'mascote-kit';
 
 <TextInput {...useMascoteField('email', 'E-mail')} />
 <Mascote mode="form" errors={errors} />
@@ -192,7 +192,7 @@ A complete app is in [`examples/expo`](examples/expo).
 Draw a character as an SVG string for e-mails, avatars, social images or static pages:
 
 ```js
-import { renderMascote } from 'mascote/node';
+import { renderMascote } from 'mascote-kit/node';
 
 const svg = renderMascote({ character: 'miu', variant: '3d', mood: 'wave', size: 240, animated: true });
 ```
@@ -203,7 +203,7 @@ The moving figures at the top of this page are made this way.
 
 ```html
 <script type="module">
-  import 'mascote/element';
+  import 'mascote-kit/element';
 </script>
 
 <mascote-figure mode="peek" character="miu" variant="3d" frequency="often"></mascote-figure>
