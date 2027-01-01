@@ -7,6 +7,7 @@
   <a href="https://github.com/ferencfarkas09/mascote/actions/workflows/ci.yml"><img src="https://github.com/ferencfarkas09/mascote/actions/workflows/ci.yml/badge.svg" alt="CI status"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-2bb3a3" alt="MIT license"></a>
   <a href="https://buymeacoffee.com/fecnysmith"><img src="https://img.shields.io/badge/buy_me_a_coffee-ffd76a?logo=buymeacoffee&logoColor=161b33" alt="Buy me a coffee"></a>
+  <a href="https://revolut.me/ffarkas"><img src="https://img.shields.io/badge/Revolut-%40ffarkas-191c1f?logo=revolut&logoColor=white" alt="Support on Revolut: @ffarkas"></a>
 </p>
 
 <p align="center"><strong>Give your app a friendly face.</strong><br>
@@ -388,11 +389,12 @@ npm run images   # redraws the pictures of this page, needs Chrome
 
 ## Support
 
-Mascote is free. If it made your app friendlier, you can buy me a coffee. Kávi would love one too.
+Mascote is free. If it made your app friendlier, you can buy me a coffee or send a little something on Revolut. Kávi would love a coffee too.
 
 <a href="https://buymeacoffee.com/fecnysmith"><img src="docs/live/kavi.svg" width="96" alt="Kávi the mug, smiling"></a>
 
-**[buymeacoffee.com/fecnysmith](https://buymeacoffee.com/fecnysmith)**
+- Buy Me a Coffee: **[buymeacoffee.com/fecnysmith](https://buymeacoffee.com/fecnysmith)**
+- Revolut: **[@ffarkas](https://revolut.me/ffarkas)**
 
 ## License
 

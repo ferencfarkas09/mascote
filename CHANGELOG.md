@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.1
+
+- A second way to support Mascote, on Revolut: `npm fund`, the README and the website show it
+
 ## 1.2.0
 
 - 104 new characters, 184 in all: 16 more animals, and six new groups with sea, jobs, things, play, wheels and seasons

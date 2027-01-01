@@ -11,13 +11,19 @@ export const LINKS = {
   npm: 'https://www.npmjs.com/package/mascote-kit',
   guide: 'https://github.com/ferencfarkas09/mascote/blob/main/docs/own-character.md',
   coffee: 'https://buymeacoffee.com/fecnysmith',
+  revolut: 'https://revolut.me/ffarkas',
 };
 
-export const Coffee = ({ label }: { label: string }) => (
-  <a className="button coffee" href={LINKS.coffee}>
-    <span aria-hidden="true"><Mascote character="kavi" variant="3d" mood="happy" size={40} animated={false} /></span>
-    {label}
-  </a>
+const Face = ({ character }: { character: string }) => (
+  <span aria-hidden="true"><Mascote character={character} variant="3d" mood="happy" size={40} animated={false} /></span>
+);
+
+/** The two ways to support the work: a coffee or Revolut. */
+export const Support = ({ coffee }: { coffee: string }) => (
+  <>
+    <a className="button give" href={LINKS.coffee}><Face character="kavi" />{coffee}</a>
+    <a className="button give pink" href={LINKS.revolut}><Face character="persi" />Revolut @ffarkas</a>
+  </>
 );
 
 export const GitHubMark = () => (

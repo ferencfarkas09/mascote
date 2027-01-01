@@ -183,8 +183,10 @@ details a { display: inline-block; padding: 6px 0 16px; font-weight: 600; }
 .result { width: 100%; margin-top: auto; display: grid; gap: 14px; border-radius: 28px; }
 .result h3 { margin: 0; font-size: 18px; }
 .json { max-height: 260px; margin: 0; padding: 16px; overflow: auto; border-radius: 18px; background: var(--field); font: 500 14px/1.55 'JetBrains Mono', monospace; }
-.coffee { gap: 6px; padding-left: 12px; background: var(--sun); }
-.coffee:hover { background: #ffe59a; }
+.give { gap: 6px; padding-left: 12px; background: var(--sun); white-space: nowrap; }
+.give:hover { background: #ffe59a; }
+.give.pink { background: #ffc9d9; }
+.give.pink:hover { background: #ffdbe6; }
 .closing { position: relative; display: flex; align-items: flex-end; justify-content: space-between; gap: 40px; padding: 80px max(clamp(20px, 4.7vw, 64px), calc((100vw - 1232px) / 2)) 0; background: linear-gradient(to top, var(--cobalt-2) 84px, var(--cobalt) 0); color: #fff; overflow: clip; }
 .closing-text { flex: 1 1 560px; min-width: 0; max-width: 640px; padding-bottom: 116px; }
 .closing-text > p { margin: 16px 0 28px; font-size: 19px; text-wrap: pretty; }

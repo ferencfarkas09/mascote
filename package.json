@@ -1,6 +1,6 @@
 {
   "name": "mascote-kit",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "184 friendly mascots for React, React Native, Node and plain HTML, or your own. They greet, cheer and point at the form field you missed.",
   "keywords": [
     "mascot",
@@ -24,7 +24,10 @@
     "gemini"
   ],
   "license": "MIT",
-  "funding": "https://buymeacoffee.com/fecnysmith",
+  "funding": [
+    "https://buymeacoffee.com/fecnysmith",
+    "https://revolut.me/ffarkas"
+  ],
   "author": "Ferenc Farkas <wolferi93@gmail.com> (https://github.com/ferencfarkas09)",
   "homepage": "https://ferencfarkas09.github.io/mascote/",
   "repository": {
