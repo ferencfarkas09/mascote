@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <!-- A plain logo without a face. Mascote can draw one on it. -->
+  <path d="M200 20Q236 20 262 46L354 138Q380 164 380 200T354 262L262 354Q236 380 200 380T138 354L46 262Q20 236 20 200T46 138L138 46Q164 20 200 20Z" fill="#5b7cfa"/>
+  <path d="M112 306Q200 352 288 306" fill="none" stroke="#ffc83d" stroke-width="20" stroke-linecap="round"/>
+</svg>

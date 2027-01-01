@@ -3,9 +3,10 @@
  *
  * `c` body · `d` darker body · `l` lighter body · `a` accent · `ad` darker accent ·
  * `al` lighter accent · `u` accent lit across the whole figure · `k` dark display ·
- * `w` white · `e` leaf · `b` bark · `y` yellow · `r` red · `o` orange · `g` reflection
+ * `w` white · `e` leaf · `b` bark · `y` yellow · `r` red · `o` orange · `g` reflection ·
+ * or any hex colour that should stay as it is
  */
-export type Paint = 'c' | 'd' | 'l' | 'a' | 'ad' | 'al' | 'u' | 'k' | 'w' | 'e' | 'b' | 'y' | 'r' | 'o' | 'g';
+export type Paint = 'c' | 'd' | 'l' | 'a' | 'ad' | 'al' | 'u' | 'k' | 'w' | 'e' | 'b' | 'y' | 'r' | 'o' | 'g' | `#${string}`;
 
 /**
  * One painted path. The third entry is a stroke width, or `rN` for a filled
@@ -14,10 +15,10 @@ export type Paint = 'c' | 'd' | 'l' | 'a' | 'ad' | 'al' | 'u' | 'k' | 'w' | 'e' 
 export type Layer = readonly [d: string, paint: Paint, edge?: number | `r${number}`, raised?: string];
 
 /** Name of the figure's kind per language, such as "cat". */
-export interface Kind {
-  en: string;
-  hu: string;
-}
+export type Kind = { en: string; hu: string; de: string };
+
+/** The same for a character of your own: English is a must, the rest is up to you. */
+export type OwnKind = { en: string } & { [locale in string]?: string };
 
 export interface FigureOptions {
   /** Position of the 3D highlight: x, y, rx, ry, rotation. */
@@ -42,7 +43,7 @@ export interface FigureOptions {
 export interface Figure extends FigureOptions {
   id: string;
   name: string;
-  kind: Kind;
+  kind: OwnKind;
   color: string;
   accent: string;
   /** x, y, scale, distance of the eyes from the middle. */
@@ -57,7 +58,10 @@ export type Mood = 'idle' | 'happy' | 'wave' | 'worried' | 'surprised' | 'sleepy
 export type Mode = 'inline' | 'peek' | 'form';
 export type Position = 'left' | 'center' | 'right';
 export type Frequency = 'rare' | 'sometimes' | 'often' | number;
-export type Locale = 'en' | 'hu';
+/** Languages that come with the package. */
+export type BuiltInLocale = 'en' | 'hu' | 'de';
+/** One of the built-in languages, or one you registered. `de-AT` finds `de`. */
+export type Locale = BuiltInLocale | (string & {});
 export type Day = 'mon' | 'tue' | 'wed' | 'thu' | 'fri' | 'sat' | 'sun';
 
 export interface Look {
@@ -80,6 +84,9 @@ export interface TimedMessage {
 }
 
 export type Message = string | TimedMessage;
+
+/** One list for everybody, or a list per language, such as `{ en: […], de: […] }`. */
+export type Messages = readonly Message[] | { readonly [locale: string]: readonly Message[] };
 
 /**
  * Field errors by field name. Accepts plain strings, `true`, arrays of strings,

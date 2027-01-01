@@ -1,6 +1,6 @@
 import { errorText, isMovingOn, listErrors } from '../core/errors';
 import { randomCharacter } from '../core/figures';
-import { liveMessages, pickMessage } from '../core/messages';
+import { liveMessages, messagesIn, pickMessage } from '../core/messages';
 import { createPeek, toInterval } from '../core/peek';
 import type { Peek } from '../core/peek';
 import { DEFAULTS, withDefaults } from '../core/props';
@@ -127,18 +127,19 @@ export class MascoteElement extends Base {
 
   #inline(box: HTMLElement, settings: Settings) {
     box.className = settings.animated ? 'mascote mascote-moving' : 'mascote';
-    const talks = settings.message === undefined && Boolean(settings.messages?.length);
-    let said = talks ? pickMessage(settings.messages!) : undefined;
+    const texts = messagesIn(settings.messages, settings.locale) ?? [];
+    const talks = settings.message === undefined && texts.length > 0;
+    let said = talks ? pickMessage(texts) : undefined;
     const show = () => {
       const line = settings.message ?? said?.text;
       const mood = said && settings.mood === 'idle' ? (said.mood ?? 'wave') : settings.mood;
-      const next = talks ? () => { said = pickMessage(settings.messages!, new Date(), said?.text); show(); } : undefined;
+      const next = talks ? () => { said = pickMessage(texts, new Date(), said?.text); show(); } : undefined;
       box.replaceChildren(...(line ? [this.#bubble(line, settings)] : []), this.#figure(settings, mood, next));
     };
     show();
     if (!talks) return;
     const timer = setInterval(() => {
-      const live = liveMessages(settings.messages!);
+      const live = liveMessages(texts);
       if (live.some((item) => item.text === said?.text)) return;
       said = pickMessage(live);
       show();
@@ -150,7 +151,7 @@ export class MascoteElement extends Base {
     box.className = `mascote-peek mascote-${settings.position}${settings.animated ? ' mascote-moving' : ''}`;
     box.style.zIndex = '1000';
     const own = textsFor(settings.locale);
-    const texts: readonly Message[] = settings.message !== undefined ? [settings.message] : (settings.messages ?? [...own.greetings, ...own.cheers]);
+    const texts: readonly Message[] = settings.message !== undefined ? [settings.message] : (messagesIn(settings.messages, settings.locale) ?? [...own.greetings, ...own.cheers]);
     let last: string | undefined;
     let timer: ReturnType<typeof setTimeout> | undefined;
     const show = (message: TimedMessage | null) => {

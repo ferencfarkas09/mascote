@@ -1,4 +1,5 @@
-import type { Day, Message, TimedMessage } from './types';
+import { inLocale } from './templates';
+import type { Day, Locale, Message, Messages, TimedMessage } from './types';
 
 const DAYS: readonly Day[] = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'];
 
@@ -8,6 +9,13 @@ export function parseTime(value: string | undefined): number | undefined {
   if (!match) return undefined;
   const minutes = Number(match[1]) * 60 + Number(match[2]);
   return Number(match[2]) < 60 && minutes <= 1440 ? minutes : undefined;
+}
+
+/** The list for a language. A language without one gets the English texts, or else the first list. */
+export function messagesIn(messages: Messages | undefined, locale: Locale): readonly Message[] | undefined {
+  if (!messages || Array.isArray(messages)) return messages as readonly Message[] | undefined;
+  const lists = messages as { readonly [locale: string]: readonly Message[] };
+  return inLocale(lists, locale) ?? lists.en ?? Object.values(lists)[0];
 }
 
 const normalize = (message: Message): TimedMessage => (typeof message === 'string' ? { text: message } : message);

@@ -27,7 +27,7 @@ export default function App() {
       <KeyboardAvoidingView behavior="padding" style={styles.screen}>
         <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
           <View style={styles.stage}>
-            <Mascote size={190} messages={['Hi! Tap me.', 'Eighty of us live in here.', 'Pick a friend below!']} bubbleColor="#ffffff" bubbleTextColor="#161b33" />
+            <Mascote size={190} messages={['Hi! Tap me.', '184 of us live in here.', 'Pick a friend below!']} bubbleColor="#ffffff" bubbleTextColor="#161b33" />
           </View>
 
           <View style={styles.between}>

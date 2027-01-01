@@ -17,6 +17,7 @@ export default defineConfig({
   // The demo runs on the source, so changes show up right away.
   resolve: {
     alias: {
+      'mascote-kit/ai': new URL('../src/ai/index.ts', import.meta.url).pathname,
       'mascote-kit/node': new URL('../src/node/index.ts', import.meta.url).pathname,
       'mascote-kit': new URL('../src/react/index.ts', import.meta.url).pathname,
     },

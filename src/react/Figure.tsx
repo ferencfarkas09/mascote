@@ -1,5 +1,6 @@
 import { createElement, memo, useEffect, useId, useMemo, useRef, useState } from 'react';
 import type { CSSProperties, ReactNode } from 'react';
+import { getCustomCharacter } from '../core/custom';
 import { buildScene, describeFigure } from '../core/scene';
 import type { SceneNode } from '../core/scene';
 import type { Locale, Look, Mood, Variant } from '../core/types';
@@ -39,14 +40,25 @@ export const FigureView = memo(function FigureView(props: FigureViewProps) {
     };
   }, [follow]);
 
-  const { gradients, shadow, body, face } = useMemo(
-    () => buildScene({ character, color, accent, variant, mood, look, idPrefix }),
-    [character, color, accent, variant, mood, look, idPrefix],
+  const own = getCustomCharacter(character);
+  const drawing = useMemo(
+    () => own?.draw({ mood, variant, look, blink: false, color, accent, idPrefix }),
+    [own, color, accent, variant, mood, look, idPrefix],
+  );
+  const scene = useMemo(
+    () => (own ? null : buildScene({ character, color, accent, variant, mood, look, idPrefix })),
+    [own, character, color, accent, variant, mood, look, idPrefix],
   );
   const label = describeFigure(character, locale);
+  const frame = {
+    viewBox: '0 0 200 200',
+    'aria-hidden': true,
+    focusable: 'false',
+    style: variant === '3d' ? { transform: tilt(look) } : undefined,
+  } as const;
 
-  const picture = (
-    <svg viewBox="0 0 200 200" aria-hidden="true" focusable="false" style={variant === '3d' ? { transform: tilt(look) } : undefined}>
+  const builtIn = ({ gradients, shadow, body, face }: NonNullable<typeof scene>) => (
+    <svg {...frame}>
       {gradients.length > 0 && (
         <defs>
           {gradients.map(({ id, cx, cy, r, userSpace, stops }) => (
@@ -68,6 +80,11 @@ export const FigureView = memo(function FigureView(props: FigureViewProps) {
         </g>
       </g>
     </svg>
+  );
+  const picture = scene ? (
+    builtIn(scene)
+  ) : (
+    <svg {...frame} dangerouslySetInnerHTML={{ __html: `${drawing!.shadow ?? ''}<g class="mascote-bob">${drawing!.body}</g>` }} />
   );
 
   const box: CSSProperties = { width: size, height: size };

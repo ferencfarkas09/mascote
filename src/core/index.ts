@@ -1,6 +1,10 @@
 export { characterGroups, characters, isCharacter, randomCharacter } from './figures';
 export type { CharacterGroup, CharacterId, CharacterInfo } from './figures';
-export { isLive, liveMessages, pickMessage } from './messages';
-export { templates } from './templates';
+export { parseCharacter, readCharacterFile, toCharacterFile } from './character';
+export type { CharacterDetails, CharacterFace, CharacterFile, CharacterLayer, CharacterSpot, DrawnCharacter, PaintName, PictureCharacter } from './character';
+export { registerCharacter } from './custom';
+export type { CustomCharacter, CustomDrawing, DrawState, ImportedCharacter } from './custom';
+export { isLive, liveMessages, messagesIn, pickMessage } from './messages';
+export { registerLocale, templates } from './templates';
 export type { FormTemplates, Templates } from './templates';
-export type { Day, FormErrors, Frequency, Locale, Look, Message, Mode, Mood, Position, TimedMessage, Variant } from './types';
+export type { BuiltInLocale, Day, FormErrors, Frequency, Kind, Locale, Look, Message, Messages, Mode, Mood, OwnKind, Position, TimedMessage, Variant } from './types';

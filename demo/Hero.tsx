@@ -3,7 +3,7 @@ import type { RefObject } from 'react';
 import type { CharacterId, Variant } from 'mascote-kit';
 import { Install } from './Code';
 import { Crowd } from './Crowd';
-import { GitHubMark, LINKS } from './links';
+import { Coffee, GitHubMark, LINKS } from './links';
 import type { Text } from './text';
 
 interface Props {
@@ -25,7 +25,8 @@ export function Hero({ text, variant, inView, stage, onPick }: Props) {
           <p>{text.pitch}</p>
           <div className="row">
             <Install text={text} />
-            <a className="button" href={LINKS.repo}><GitHubMark />{text.source}</a>
+            <a className="button" href={LINKS.repo}><GitHubMark />GitHub</a>
+            <Coffee label={text.coffee} />
           </div>
           <div className="by">
             <p>{text.by} <a href={LINKS.author}>Ferenc Farkas</a></p>

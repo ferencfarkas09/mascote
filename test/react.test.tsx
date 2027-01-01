@@ -54,7 +54,7 @@ describe('inline', () => {
   });
 
   it('survives an unknown language', () => {
-    render(<Mascote locale={'de' as never} messages={['Hallo']} />);
+    render(<Mascote locale="xx" messages={['Hallo']} />);
     expect(screen.getByRole('button', { name: /Say something else/ })).toBeTruthy();
   });
 

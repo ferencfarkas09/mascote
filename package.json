@@ -1,7 +1,7 @@
 {
   "name": "mascote-kit",
-  "version": "1.0.0",
-  "description": "80 friendly mascots for React, React Native, Node and plain HTML. They greet, cheer and point at the form field you missed.",
+  "version": "1.2.0",
+  "description": "184 friendly mascots for React, React Native, Node and plain HTML, or your own. They greet, cheer and point at the form field you missed.",
   "keywords": [
     "mascot",
     "character",
@@ -16,9 +16,15 @@
     "onboarding",
     "illustration",
     "animation",
-    "ui"
+    "ui",
+    "i18n",
+    "ai",
+    "claude",
+    "openai",
+    "gemini"
   ],
   "license": "MIT",
+  "funding": "https://buymeacoffee.com/fecnysmith",
   "author": "Ferenc Farkas <wolferi93@gmail.com> (https://github.com/ferencfarkas09)",
   "homepage": "https://ferencfarkas09.github.io/mascote/",
   "repository": {
@@ -75,7 +81,20 @@
         "default": "./dist/element.cjs"
       }
     },
+    "./ai": {
+      "import": {
+        "types": "./dist/ai.d.ts",
+        "default": "./dist/ai.js"
+      },
+      "require": {
+        "types": "./dist/ai.d.cts",
+        "default": "./dist/ai.cjs"
+      }
+    },
     "./package.json": "./package.json"
+  },
+  "bin": {
+    "mascote-kit": "dist/cli.js"
   },
   "engines": {
     "node": ">=18"

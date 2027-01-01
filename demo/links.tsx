@@ -1,3 +1,4 @@
+import { Mascote } from 'mascote-kit';
 import { version } from '../package.json';
 
 export const VERSION = version;
@@ -8,7 +9,16 @@ export const LINKS = {
   repo: 'https://github.com/ferencfarkas09/mascote',
   issues: 'https://github.com/ferencfarkas09/mascote/issues',
   npm: 'https://www.npmjs.com/package/mascote-kit',
+  guide: 'https://github.com/ferencfarkas09/mascote/blob/main/docs/own-character.md',
+  coffee: 'https://buymeacoffee.com/fecnysmith',
 };
+
+export const Coffee = ({ label }: { label: string }) => (
+  <a className="button coffee" href={LINKS.coffee}>
+    <span aria-hidden="true"><Mascote character="kavi" variant="3d" mood="happy" size={40} animated={false} /></span>
+    {label}
+  </a>
+);
 
 export const GitHubMark = () => (
   <svg aria-hidden="true" width="20" height="20" viewBox="0 0 16 16" fill="currentColor">

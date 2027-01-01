@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import type { CSSProperties } from 'react';
 import { characterGroups, characters, Mascote } from 'mascote-kit';
-import type { CharacterGroup, Locale, Mood } from 'mascote-kit';
+import type { CharacterGroup, BuiltInLocale, Mood } from 'mascote-kit';
 import type { Settings } from './App';
 import { Choice } from './Choice';
 import { Code } from './Code';
@@ -26,7 +26,7 @@ function write(platform: Platform, props: object): string {
 
 interface Props {
   text: Text;
-  locale: Locale;
+  locale: BuiltInLocale;
   settings: Settings;
   onChange: (change: Partial<Settings>) => void;
 }

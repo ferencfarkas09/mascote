@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react';
 import { isLive, Mascote, pickMessage, templates } from 'mascote-kit';
-import type { Day, Locale, TimedMessage } from 'mascote-kit';
+import type { Day, BuiltInLocale, TimedMessage } from 'mascote-kit';
 import type { Text } from './text';
 
 type Line = TimedMessage & { id: number };
@@ -17,7 +17,7 @@ function spans({ from, to }: TimedMessage): [number, number][] {
   return (start < end ? [[start, end]] : [[0, end], [start, 1440]]).map(([a, b]) => [a! / 14.4, (b! - a!) / 14.4]);
 }
 
-export function Messages({ text, locale }: { text: Text; locale: Locale }) {
+export function Messages({ text, locale }: { text: Text; locale: BuiltInLocale }) {
   const copy = text.messages;
   const nextId = useRef(100);
   const [lines, setLines] = useState<Line[]>(() => [{ text: copy.lunch, from: '11:00', to: '13:00' }, ...templates[locale].greetings, templates[locale].cheers[0]!].map((item, id) => ({ ...item, id })));

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { characters, MascoteProvider } from 'mascote-kit';
-import type { CharacterId, Locale, Variant } from 'mascote-kit';
+import type { BuiltInLocale, CharacterId, Variant } from 'mascote-kit';
 import { renderMascote } from 'mascote-kit/node';
 import { Closing } from './Closing';
 import { FormDemo } from './FormDemo';
@@ -11,6 +11,7 @@ import { Messages } from './Messages';
 import { PeekDemo } from './PeekDemo';
 import { Studio } from './Studio';
 import { TEXT } from './text';
+import { Workshop } from './Workshop';
 
 export interface Settings {
   character: CharacterId;
@@ -20,7 +21,7 @@ export interface Settings {
 }
 
 export function App() {
-  const [locale, setLocale] = useState<Locale>(navigator.language.startsWith('hu') ? 'hu' : 'en');
+  const [locale, setLocale] = useState<BuiltInLocale>(() => (['hu', 'de'] as const).find((item) => navigator.language.startsWith(item)) ?? 'en');
   const [settings, setSettings] = useState<Settings>({ character: 'miu', color: '#FF8A4C', accent: '#F9597A', variant: '3d' });
   const [stage, atTop] = useInView<HTMLElement>();
   const text = TEXT[locale];
@@ -55,6 +56,7 @@ export function App() {
           }}
         />
         <Studio text={text} locale={locale} settings={settings} onChange={change} />
+        <Workshop text={text} locale={locale} />
         <FormDemo key={`form-${locale}`} text={text} locale={locale} />
         <Messages key={`messages-${locale}`} text={text} locale={locale} />
         <PeekDemo text={text} settings={settings} enabled={!atTop} />

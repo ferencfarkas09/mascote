@@ -12,18 +12,19 @@ const VARIANTS: Variant[] = ['2d', '3d'];
 const at = (time: string, day = 25) => new Date(2026, 11, day, Number(time.slice(0, 2)), Number(time.slice(3)));
 
 describe('characters', () => {
-  it('has 80 figures with unique ids and names in 5 groups', () => {
-    expect(characters).toHaveLength(80);
-    expect(new Set(characters.map((item) => item.id)).size).toBe(80);
-    expect(new Set(characters.map((item) => item.name)).size).toBe(80);
-    expect(characterGroups).toEqual(['animals', 'robots', 'plants', 'snacks', 'tales']);
-    for (const group of characterGroups) expect(characters.filter((item) => item.group === group).length).toBeGreaterThanOrEqual(15);
+  it('has 184 figures with unique ids and names in 11 groups', () => {
+    expect(characters).toHaveLength(184);
+    expect(new Set(characters.map((item) => item.id)).size).toBe(184);
+    expect(new Set(characters.map((item) => item.name)).size).toBe(184);
+    expect(characterGroups).toEqual(['animals', 'sea', 'plants', 'snacks', 'crew', 'tales', 'robots', 'things', 'play', 'wheels', 'seasons']);
+    for (const group of characterGroups) expect(characters.filter((item) => item.group === group).length).toBeGreaterThanOrEqual(12);
   });
 
-  it('describes every figure in both languages', () => {
+  it('describes every figure in every language', () => {
     for (const { kind, color, accent, id } of characters) {
       expect(kind.en, id).toBeTruthy();
       expect(kind.hu, id).toBeTruthy();
+      expect(kind.de, id).toBeTruthy();
       expect(parseHex(color), id).toBeTruthy();
       expect(parseHex(accent), id).toBeTruthy();
     }
@@ -138,6 +139,7 @@ describe('messages', () => {
     const shape = (value: unknown): unknown =>
       Array.isArray(value) ? value.length : typeof value === 'object' && value ? Object.fromEntries(Object.entries(value).map(([key, item]) => [key, shape(item)])) : typeof value;
     expect(shape(templates.hu)).toEqual(shape(templates.en));
+    expect(shape(templates.de)).toEqual(shape(templates.en));
   });
 });
 

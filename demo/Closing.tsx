@@ -2,7 +2,7 @@ import { Mascote } from 'mascote-kit';
 import type { Settings } from './App';
 import { Install } from './Code';
 import { useInView } from './hooks';
-import { GitHubMark, LINKS, VERSION } from './links';
+import { Coffee, GitHubMark, LINKS, VERSION } from './links';
 import type { Text } from './text';
 
 export function Closing({ text, settings }: { text: Text; settings: Settings }) {
@@ -20,6 +20,7 @@ export function Closing({ text, settings }: { text: Text; settings: Settings }) 
         <div className="row">
           <Install text={text} />
           <a className="button" href={LINKS.repo}><GitHubMark />{text.source}</a>
+          <Coffee label={text.coffee} />
         </div>
         <ul className="links">
           <li><a href={LINKS.npm}>{copy.npm}</a></li>

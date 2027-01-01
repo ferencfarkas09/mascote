@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <!-- Shown in every mood -->
+  <g id="body">
+    <circle cx="112" cy="92" r="50" fill="#b9794a"/>
+    <circle cx="288" cy="92" r="50" fill="#b9794a"/>
+    <circle cx="112" cy="92" r="26" fill="#f4cfa6"/>
+    <circle cx="288" cy="92" r="26" fill="#f4cfa6"/>
+    <rect x="62" y="70" width="276" height="322" rx="130" fill="#b9794a"/>
+    <ellipse cx="200" cy="232" rx="74" ry="54" fill="#f4cfa6"/>
+    <ellipse cx="200" cy="206" rx="20" ry="14" fill="#161b33"/>
+  </g>
+  <!-- Blinks -->
+  <g id="eyes" fill="#161b33">
+    <ellipse cx="146" cy="170" rx="14" ry="18"/>
+    <ellipse cx="254" cy="170" rx="14" ry="18"/>
+  </g>
+  <!-- Each of these only shows in its own mood -->
+  <g id="mood-idle" fill="none" stroke="#161b33" stroke-width="9" stroke-linecap="round">
+    <path d="M176 244Q200 262 224 244"/>
+  </g>
+  <g id="mood-happy">
+    <path d="M168 238H232Q228 276 200 276Q172 276 168 238Z" fill="#8c1f3b"/>
+  </g>
+  <g id="mood-worried" fill="none" stroke="#161b33" stroke-width="9" stroke-linecap="round">
+    <path d="M178 256Q200 240 222 256"/>
+    <path d="M120 142L160 128M280 142L240 128"/>
+  </g>
+</svg>

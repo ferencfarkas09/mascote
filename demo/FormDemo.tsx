@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Mascote } from 'mascote-kit';
-import type { Locale } from 'mascote-kit';
+import type { BuiltInLocale } from 'mascote-kit';
 import { Code } from './Code';
 import type { Text } from './text';
 
@@ -14,9 +14,9 @@ const check = ({ name, email, phone, seats }: Values): Errors => ({
   ...(/^[1-9]\d*$/.test(seats) ? {} : { seats: { type: 'number' } }),
 });
 
-export function FormDemo({ text, locale }: { text: Text; locale: Locale }) {
+export function FormDemo({ text, locale }: { text: Text; locale: BuiltInLocale }) {
   const copy = text.form;
-  const [values, setValues] = useState<Values>({ name: locale === 'hu' ? 'Kovács Anna' : 'Anna Smith', email: 'anna.example.com', phone: '', seats: '2' });
+  const [values, setValues] = useState<Values>({ name: { en: 'Anna Smith', hu: 'Kovács Anna', de: 'Anna Schmidt' }[locale], email: 'anna.example.com', phone: '', seats: '2' });
   const [sent, setSent] = useState(false);
   const errors = sent ? check(values) : {};
   const count = Object.keys(errors).length;

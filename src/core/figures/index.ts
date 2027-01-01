@@ -1,11 +1,20 @@
-import type { Figure } from '../types';
+import type { Figure, Kind } from '../types';
+import { ownFigures } from '../registry';
 import { ANIMALS } from './animals';
+import { CREW } from './crew';
 import { PLANTS } from './plants';
+import { PLAY } from './play';
 import { ROBOTS } from './robots';
+import { SEA } from './sea';
+import { SEASONS } from './seasons';
 import { SNACKS } from './snacks';
 import { TALES } from './tales';
+import { THINGS } from './things';
+import { WHEELS } from './wheels';
 
-const GROUPS = { animals: ANIMALS, robots: ROBOTS, plants: PLANTS, snacks: SNACKS, tales: TALES };
+const GROUPS = {
+  animals: ANIMALS, sea: SEA, plants: PLANTS, snacks: SNACKS, crew: CREW, tales: TALES, robots: ROBOTS, things: THINGS, play: PLAY, wheels: WHEELS, seasons: SEASONS,
+};
 
 export type CharacterGroup = keyof typeof GROUPS;
 export type CharacterId = (typeof GROUPS)[CharacterGroup][number]['id'];
@@ -15,7 +24,7 @@ export interface CharacterInfo {
   name: string;
   group: CharacterGroup;
   /** What the figure is, per language. */
-  kind: { en: string; hu: string };
+  kind: Kind;
   /** The figure's own body colour. */
   color: string;
   /** The figure's own accent colour. */
@@ -48,4 +57,4 @@ export function randomCharacter(group?: CharacterGroup): CharacterId {
   return pool[Math.floor(Math.random() * pool.length)]!.id;
 }
 
-export const getFigure = (id: string | undefined): Figure => figures.get(id ?? '') ?? figures.get(DEFAULT_CHARACTER)!;
+export const getFigure = (id: string | undefined): Figure => figures.get(id ?? '') ?? ownFigures.get(id ?? '') ?? figures.get(DEFAULT_CHARACTER)!;

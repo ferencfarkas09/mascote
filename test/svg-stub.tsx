@@ -12,3 +12,4 @@ export const G = as('g');
 export const Path = as('path');
 export const RadialGradient = ({ rx, ry, ...props }: Props) => createElement('radialGradient', { r: rx, ...props } as object, props.children);
 export const Stop = as('stop');
+export const SvgXml = ({ xml }: { xml: string }) => createElement('svg', { dangerouslySetInnerHTML: { __html: xml.replace(/^<svg[^>]*>|<\/svg>$/g, '') } });

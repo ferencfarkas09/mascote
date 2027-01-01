@@ -1,6 +1,8 @@
 import { brightness, mix, parseHex, shade } from './color';
 import { getFigure } from './figures';
-import type { Locale, Look, Mood, Paint, Variant } from './types';
+import { ownDrawings } from './registry';
+import { inLocale } from './templates';
+import type { Figure, Locale, Look, Mood, OwnKind, Paint, Variant } from './types';
 
 export interface FigureProps {
   character?: string;
@@ -79,13 +81,20 @@ const MOUTHS: Record<Mood, string> = {
 
 const clamp = (value: number) => Math.max(-1, Math.min(1, value || 0));
 
-export function describeFigure(character: string | undefined, locale: Locale = 'en'): string {
-  const figure = getFigure(character);
-  return `${figure.name}, ${figure.kind[locale] ?? figure.kind.en}`;
+/** "Miu, cat". A figure that is called what it is gets its name only. */
+function named(name: string, kind: OwnKind, locale: Locale = 'en'): string {
+  const what = inLocale(kind, locale) ?? kind.en;
+  return what.toLowerCase() === name.toLowerCase() ? name : `${name}, ${what}`;
 }
 
-export function buildScene(options: SceneOptions = {}): Scene {
-  const figure = getFigure(options.character);
+export function describeFigure(character: string | undefined, locale: Locale = 'en'): string {
+  const { name, kind } = ownDrawings.get(character ?? '') ?? getFigure(character);
+  return named(name, kind, locale);
+}
+
+export const buildScene = (options: SceneOptions = {}): Scene => drawFigure(getFigure(options.character), options);
+
+export function drawFigure(figure: Figure, options: SceneOptions): Scene {
   const color = parseHex(options.color) ?? figure.color.toLowerCase();
   const accent = parseHex(options.accent) ?? figure.accent.toLowerCase();
   const mood: Mood = options.mood && Object.hasOwn(MOUTHS, options.mood) ? options.mood : 'idle';
@@ -107,7 +116,7 @@ export function buildScene(options: SceneOptions = {}): Scene {
       case 'u': return accent;
       case 'ad': return mix(accent, INK, 0.2);
       case 'al': return mix(accent, WHITE, 0.45);
-      default: return FIXED[paint]!;
+      default: return FIXED[paint] ?? paint;
     }
   };
 
@@ -123,7 +132,7 @@ export function buildScene(options: SceneOptions = {}): Scene {
 
   const fillOf = (paint: Paint): string => {
     if (!deep || paint === 'k' || paint === 'o' || paint === 'g') return flat(paint);
-    return use(paint, () => {
+    return use(paint.replace('#', ''), () => {
       switch (paint) {
         case 'c': return litAcross(50, [0, mix(color, WHITE, 0.5)], [0.36, mix(color, WHITE, 0.06)], [0.86, shade(color, 0.44)], [1, shade(color, 0.3)]);
         case 'd': return litAcross(50, [0, mix(color, WHITE, 0.06)], [0.9, shade(color, 0.6)]);
@@ -228,7 +237,7 @@ export function buildScene(options: SceneOptions = {}): Scene {
     : { tag: 'ellipse', cx: 100, cy: 190, rx: 52, ry: 6, fill: INK, opacity: 0.14 };
 
   return {
-    label: describeFigure(figure.id, options.locale),
+    label: named(figure.name, figure.kind, options.locale),
     gradients: [...gradients.values()],
     shadow,
     body,

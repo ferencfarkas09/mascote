@@ -1,7 +1,8 @@
 import { memo, useEffect, useId, useMemo, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import { AccessibilityInfo, Animated, Easing, Pressable, StyleSheet, Text, View } from 'react-native';
-import Svg, { Defs, Ellipse, G, Path, RadialGradient, Stop } from 'react-native-svg';
+import Svg, { Defs, Ellipse, G, Path, RadialGradient, Stop, SvgXml } from 'react-native-svg';
+import { getCustomCharacter } from '../core/custom';
 import { buildScene, describeFigure } from '../core/scene';
 import type { SceneNode } from '../core/scene';
 import type { Locale, Mood, Variant } from '../core/types';
@@ -89,14 +90,20 @@ export const FigureView = memo(function FigureView(props: FigureViewProps) {
     };
   }, [moving, bob]);
 
-  const { gradients, shadow, body, face } = useMemo(
-    () => buildScene({ character, color, accent, variant, mood, blink, idPrefix }),
-    [character, color, accent, variant, mood, blink, idPrefix],
+  const own = getCustomCharacter(character);
+  const drawing = useMemo(
+    () => own?.draw({ mood, variant, blink, look: { x: 0, y: 0 }, color, accent, idPrefix }),
+    [own, color, accent, variant, mood, blink, idPrefix],
+  );
+  const scene = useMemo(
+    () => (own ? null : buildScene({ character, color, accent, variant, mood, blink, idPrefix })),
+    [own, character, color, accent, variant, mood, blink, idPrefix],
   );
   const label = describeFigure(character, locale);
   const translateY = bob.interpolate({ inputRange: [0, 1], outputRange: [0, -size * 0.03] });
 
-  const picture = (
+  const layer = (markup: string) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">${markup}</svg>`;
+  const builtIn = ({ gradients, shadow, body, face }: NonNullable<typeof scene>) => (
     <View style={{ width: size, height: size }} pointerEvents="none">
       <Svg width={size} height={size} viewBox="0 0 200 200" style={StyleSheet.absoluteFill}>
         <Defs>{gradients.filter(({ id }) => id.endsWith('-dark')).map(toGradient)}</Defs>
@@ -112,6 +119,16 @@ export const FigureView = memo(function FigureView(props: FigureViewProps) {
             {draw(face.over)}
           </G>
         </Svg>
+      </Animated.View>
+    </View>
+  );
+  const picture = scene ? (
+    builtIn(scene)
+  ) : (
+    <View style={{ width: size, height: size }} pointerEvents="none">
+      {Boolean(drawing!.shadow) && <SvgXml xml={layer(drawing!.shadow!)} width={size} height={size} style={StyleSheet.absoluteFill} />}
+      <Animated.View style={{ transform: [{ translateY }] }}>
+        <SvgXml xml={layer(drawing!.body)} width={size} height={size} />
       </Animated.View>
     </View>
   );

@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { AccessibilityInfo, Animated, AppState, Easing, Keyboard, StyleSheet, useWindowDimensions, View } from 'react-native';
 import { errorText, isMovingOn } from '../core/errors';
+import { messagesIn } from '../core/messages';
 import { DEFAULTS, withDefaults } from '../core/props';
 import { textsFor } from '../core/templates';
 import type { Position } from '../core/types';
@@ -40,8 +41,9 @@ const bubbleProps = ({ bubbleColor, bubbleTextColor, locale }: ViewProps) =>
 function InlineMode(props: ViewProps) {
   const { character, message, messages, size, style, locale, onDismiss } = props;
   const { width } = useWindowDimensions();
-  const talks = message === undefined && Boolean(messages?.length);
-  const { said, next } = useTalk(messages, talks);
+  const texts = messagesIn(messages, locale);
+  const talks = message === undefined && Boolean(texts?.length);
+  const { said, next } = useTalk(texts, talks);
   const text = message ?? said?.text;
   return (
     <View style={[styles.inline, style]}>

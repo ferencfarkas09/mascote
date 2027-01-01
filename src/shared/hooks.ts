@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { listErrors } from '../core/errors';
 import type { FieldError } from '../core/errors';
 import { randomCharacter } from '../core/figures';
-import { liveMessages, pickMessage } from '../core/messages';
+import { liveMessages, messagesIn, pickMessage } from '../core/messages';
 import { createPeek, toInterval } from '../core/peek';
 import type { Peek } from '../core/peek';
 import { DEFAULTS } from '../core/props';
@@ -65,7 +65,7 @@ export function usePeek(props: Resolved<CommonProps>, isActive: () => boolean, l
   const last = useRef<string | undefined>(undefined);
   const latest = useLatest({
     // Without texts of its own, a visiting figure greets and cheers.
-    texts: message !== undefined ? [message] : (messages ?? [...textsFor(locale).greetings, ...textsFor(locale).cheers]),
+    texts: message !== undefined ? [message] : (messagesIn(messages, locale) ?? [...textsFor(locale).greetings, ...textsFor(locale).cheers]),
     isActive,
     leaveMs,
   });

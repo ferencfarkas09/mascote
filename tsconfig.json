@@ -26,6 +26,9 @@
       ],
       "mascote-kit/node": [
         "./src/node/index.ts"
+      ],
+      "mascote-kit/ai": [
+        "./src/ai/index.ts"
       ]
     }
   },

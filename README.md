@@ -1,11 +1,12 @@
 <p align="center">
-  <img src="docs/hero.png" alt="Mascote: 80 little characters that greet, cheer and point at the field you missed" width="100%">
+  <img src="docs/hero.png" alt="Mascote: 184 little characters that greet, cheer and point at the field you missed" width="100%">
 </p>
 
 <p align="center">
   <a href="https://www.npmjs.com/package/mascote-kit"><img src="https://img.shields.io/npm/v/mascote-kit?color=3a50cf&label=npm" alt="npm version"></a>
   <a href="https://github.com/ferencfarkas09/mascote/actions/workflows/ci.yml"><img src="https://github.com/ferencfarkas09/mascote/actions/workflows/ci.yml/badge.svg" alt="CI status"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-2bb3a3" alt="MIT license"></a>
+  <a href="https://buymeacoffee.com/fecnysmith"><img src="https://img.shields.io/badge/buy_me_a_coffee-ffd76a?logo=buymeacoffee&logoColor=161b33" alt="Buy me a coffee"></a>
 </p>
 
 <p align="center"><strong>Give your app a friendly face.</strong><br>
@@ -31,7 +32,9 @@ import { Mascote } from 'mascote-kit';
 <Mascote character="miu" variant="3d" message="Hi! So glad you are here." />
 ```
 
-- **80 characters in 5 groups**, all drawn as vectors, sharp at every size
+- **184 characters in 11 groups**, all drawn as vectors, sharp at every size
+- **Or your own.** Upload a drawing, or let Claude, ChatGPT or Gemini draw one
+- **Speaks English, Hungarian and German**, and learns any other language
 - **2D or 3D**, in any two colours you choose, with six moods
 - **Points at form errors.** Pass your `errors` object and it finds the field by itself
 - **Drops by now and then** to greet, cheer or remind, on your schedule
@@ -111,7 +114,7 @@ import { Mascote, templates } from 'mascote-kit';
 - `days` takes `'weekdays'`, `'weekend'` or a list such as `['mon', 'fri']`.
 - When nothing fits the moment, a peeking figure simply stays away.
 
-Packs: `greetings`, `cheers`, `tips` and `waiting`, in `templates.en` and `templates.hu`.
+Packs: `greetings`, `cheers`, `tips` and `waiting`, in `templates.en`, `templates.hu` and `templates.de`.
 
 ## Make it yours
 
@@ -137,24 +140,144 @@ import { MascoteProvider } from 'mascote-kit';
 </MascoteProvider>
 ```
 
+## In your users' language
+
+`locale` sets the language of the built-in texts and of the names read out by screen readers: `"en"`, `"hu"` or `"de"`. A region such as `"de-AT"` works too. Give your own texts per language, and the figure picks the right list:
+
+```jsx
+<Mascote
+  locale={locale}
+  messages={{
+    en: ['Fresh rolls at the door!'],
+    hu: ['Friss zsemle az ajtóban!'],
+    de: ['Frische Brötchen vor der Tür!'],
+  }}
+/>
+```
+
+Without a list for the language, it takes the English one, or else the first. To add a language, hand over its built-in texts once. [AI can write them for you](#let-ai-draw-and-write).
+
+```js
+import { registerLocale } from 'mascote-kit';
+import fr from './fr.json';
+
+registerLocale('fr', fr);
+```
+
+## Bring your own character
+
+Your own figure gets everything the built-in ones have: moods, visits, form help and speech bubbles.
+
+<img src="docs/own.webp" alt="A teapot from a JSON file, a bear from an SVG file with mood layers, and a plain logo that got a Mascote face, each happy and worried" width="100%">
+
+Hand over a figure file, then use its `id` like any other:
+
+```jsx
+import { Mascote, registerCharacter } from 'mascote-kit';
+import teapot from './teapot.json';
+
+registerCharacter(teapot);
+
+<Mascote character="kanna" />
+```
+
+It can come from a file your user uploads, too:
+
+```jsx
+import { readCharacterFile, registerCharacter } from 'mascote-kit';
+
+<input type="file" accept=".svg,.json,.png,.jpg,.webp" onChange={async (event) => {
+  const figure = await readCharacterFile(event.target.files[0]); // Throws an error that says what to fix
+  setCharacter(registerCharacter(figure));
+}} />
+```
+
+| File | What you get |
+| --- | --- |
+| **SVG** | Your drawing. A layer named `eyes` blinks, layers named `mood-happy`, `mood-worried` and so on show in that mood |
+| **PNG, JPG, WebP, GIF** | Your picture, one look for all moods |
+| **JSON** | A figure made of layers. Takes `color`, `accent`, all moods, 2D and 3D, exactly like the built-in ones |
+
+A drawing without a face, such as a logo, can borrow ours with `face: { x: 100, y: 100 }`. Then it blinks and has all six moods.
+
+Files are taken apart and only harmless shapes are kept, so figures from strangers are safe to show. **[How to prepare a drawing in Figma, Illustrator or Inkscape](docs/own-character.md)**, or [try it in the browser](https://ferencfarkas09.github.io/mascote/#workshop).
+
+## Let AI draw and write
+
+Connect Claude, ChatGPT or Gemini with your own API key, and get figures and texts as plain data. Do it once, save the result, and your app never has to call an AI.
+
+```bash
+export ANTHROPIC_API_KEY=…   # or OPENAI_API_KEY, or GEMINI_API_KEY
+
+npx mascote-kit figure "a cheerful teapot" -o teapot.json --preview teapot.svg
+npx mascote-kit figure "give it a hat" --from teapot.json -o teapot.json
+npx mascote-kit texts "a bakery that delivers every morning" --lang en,hu,de -o texts.json
+npx mascote-kit translate texts.json --lang fr,es -o texts.json
+npx mascote-kit language fr -o fr.json
+```
+
+The same from your own code, for example behind a settings page:
+
+```js
+import { createMascoteAI } from 'mascote-kit/ai';
+
+const ai = createMascoteAI({ provider: 'claude', apiKey: process.env.ANTHROPIC_API_KEY });
+
+const teapot = await ai.createCharacter('a cheerful teapot');
+const taller = await ai.createCharacter('make it taller', { from: teapot });
+const texts = await ai.createMessages({ about: 'a bakery that delivers every morning', locales: ['en', 'hu', 'de'], count: 8 });
+const more = await ai.translateMessages(texts.en, ['fr', 'es']);
+const french = await ai.createLocale('fr');
+```
+
+| `provider` | Default model | Key |
+| --- | --- | --- |
+| `claude` | `claude-opus-5-6` | [platform.claude.com](https://platform.claude.com/settings/keys) |
+| `openai` | `gpt-6.3-astra` | [platform.openai.com](https://platform.openai.com/api-keys) |
+| `gemini` | `gemini-3.8-flash` | [aistudio.google.com](https://aistudio.google.com/apikey) |
+| `compatible` | set `model` and `baseUrl` | Mistral, OpenRouter, Groq, Ollama and others that speak OpenAI's chat format |
+
+- **Keep your key off public pages.** Visitors can read everything a page sends. Use the command line, a build step or your server. Or let people enter a key of their own, the way [our site](https://ferencfarkas09.github.io/mascote/#workshop) does.
+- To go through your server, pass `{ ask }` instead: a function that gets `{ system, prompt, schema, signal }` and returns the answer as text.
+- Every answer is checked like an uploaded file. If something is off, the model hears about it and gets one more try.
+- No key? `npx mascote-kit prompt "a cheerful teapot"` prints a prompt for any AI chat. Save the answer as a `.json` file.
+
 ## Meet the team
 
 Use the name under each figure as `character`, or `"random"` for a surprise. The `characters` export lists them all with their names, groups and colours, handy for a picker in your settings.
 
-**Animals**
-<img src="docs/animals.webp" alt="18 animals: miu, buksi, hopp, mano, pandi, rozi, huhu, kvak, rofi, totyi, ormi, leo, csimpi, koa, cini, csipi, zumi, okto" width="100%">
+**Animals** · `animals`
+<img src="docs/animals.webp" alt="34 figures: miu, buksi, hopp, mano, pandi, rozi, huhu, kvak, rofi, totyi, ormi, leo, csimpi, koa, cini, csipi, zumi, okto, suni, bori, bari, csigi, kati, teki, zsiri, kroki, moki, mosi, lusti, papi, denci, pille, hami, tigi" width="100%">
 
-**Robots**
-<img src="docs/robots.webp" alt="15 robots: volt, bip, kocka, turbi, talpi, orbi, csati, pixi, presszo, propi, lampi, csavi, radi, zeta, kupi" width="100%">
+**Sea** · `sea`
+<img src="docs/sea.webp" alt="15 figures: balni, capi, rakki, medi, halki, gombi, foki, rozmi, kagyli, rajka, axi, narvi, tengi, lumi, vidri" width="100%">
 
-**Plants**
-<img src="docs/plants.webp" alt="15 plants: pip, szuri, napi, tuli, rozsi, marga, bambu, feni, makki, luca, moni, suki, palmi, lavi, csengi" width="100%">
+**Plants** · `plants`
+<img src="docs/plants.webp" alt="15 figures: pip, szuri, napi, tuli, rozsi, marga, bambu, feni, makki, luca, moni, suki, palmi, lavi, csengi" width="100%">
 
-**Snacks**
-<img src="docs/snacks.webp" alt="16 snacks: para, citro, avo, epi, dini, bana, almi, repa, fanki, pizzi, fagyi, burgi, kavi, susi, tojo, mufi" width="100%">
+**Snacks** · `snacks`
+<img src="docs/snacks.webp" alt="16 figures: para, citro, avo, epi, dini, bana, almi, repa, fanki, pizzi, fagyi, burgi, kavi, susi, tojo, mufi" width="100%">
 
-**Tales**
-<img src="docs/tales.webp" alt="16 characters from tales: rexi, boo, pofi, uni, sarki, jeti, zorp, kuku, mago, csili, holdi, felho, trutyi, vampi, hoci, tuzi" width="100%">
+**Jobs** · `crew`
+<img src="docs/crew.webp" alt="15 figures: sefi, asztro, kapi, nindzsi, vitez, doki, pali, nyomi, olti, hosi, festi, profi, kiri, gazdi, dizsi" width="100%">
+
+**Tales** · `tales`
+<img src="docs/tales.webp" alt="16 figures: rexi, boo, pofi, uni, sarki, jeti, zorp, kuku, mago, csili, holdi, felho, trutyi, vampi, hoci, tuzi" width="100%">
+
+**Robots** · `robots`
+<img src="docs/robots.webp" alt="15 figures: volt, bip, kocka, turbi, talpi, orbi, csati, pixi, presszo, propi, lampi, csavi, radi, zeta, kupi" width="100%">
+
+**Things** · `things`
+<img src="docs/things.webp" alt="16 figures: ceru, konyvi, levi, napta, tiki, hati, lapi, persi, szati, laki, lupi, mappi, dobi, katti, bubi, cetli" width="100%">
+
+**Play** · `play`
+<img src="docs/play.webp" alt="14 figures: foci, kosi, teni, bowli, kocki, kupa, ermi, joji, puzzi, sakki, boxi, kacsi, lufi, gitti" width="100%">
+
+**Wheels** · `wheels`
+<img src="docs/wheels.webp" alt="12 figures: autti, buszi, mozdi, repi, hajci, subi, heli, traki, ballo, ufi, nino, futi" width="100%">
+
+**Seasons** · `seasons`
+<img src="docs/seasons.webp" alt="16 figures: telapi, szarvi, mezi, toki, piri, szivi, ajandi, bimbi, torti, elfi, sugi, iri, csepi, erni, pelyhi, gyuri" width="100%">
 
 ## Works everywhere
 
@@ -164,6 +287,7 @@ Use the name under each figure as `character`, or `"random"` for a surprise. The
 | React Native, Expo | `mascote-kit` | `react-native-svg` |
 | Node and other JavaScript runtimes | `mascote-kit/node` | nothing |
 | HTML, Vue, Svelte, Angular | `mascote-kit/element` | nothing |
+| AI, on a server or in a build step | `mascote-kit/ai` | an API key |
 
 ### React Native
 
@@ -215,16 +339,16 @@ Settings are attributes in kebab-case, such as `bubble-color`. Lists and objects
 
 | Name | What it sets | Default |
 | --- | --- | --- |
-| `character` | One of the 80 characters, or `"random"` | `"miu"` |
+| `character` | One of the 184 characters, one of your own, or `"random"` | `"miu"` |
 | `color` | Body colour, any hex | the character's own |
 | `accent` | Accent colour, any hex | the character's own |
 | `variant` | `"2d"` or `"3d"` | `"2d"` |
 | `mood` | `idle`, `happy`, `wave`, `worried`, `surprised`, `sleepy` | `"idle"` |
 | `mode` | `"inline"` stands still, `"peek"` drops by, `"form"` points at errors | `"inline"` |
 | `size` | Width and height in pixels | `120` |
-| `messages` | List of texts and timed texts | greetings and cheers in `peek` |
+| `messages` | List of texts and timed texts, or a list per language | greetings and cheers in `peek` |
 | `message` | One fixed text, wins over `messages` | none |
-| `locale` | Language of the built-in texts, `"en"` or `"hu"` | `"en"` |
+| `locale` | Language of the built-in texts: `"en"`, `"hu"`, `"de"` or one you added | `"en"` |
 | `enabled` | `false` hides it | `true` |
 | `animated` | Breathing, blinking and hopping | `true` |
 | `bubbleColor`, `bubbleTextColor` | Colours of the speech bubble | `"#161b33"`, `"#ffffff"` |
@@ -249,8 +373,8 @@ Settings are attributes in kebab-case, such as `bubble-color`. Lists and objects
 - **Accessible.** Every figure has a name for screen readers, texts are announced politely, and everything works from the keyboard.
 - **Calm.** Nothing moves when the user prefers reduced motion.
 - **Never in the way.** On the web the form figure lets clicks through to your fields, and one press sends it off.
-- **Private.** No network requests, no storage, no tracking.
-- **Light.** About 25 kB gzipped on the web, with all 80 characters, both looks and all texts.
+- **Private.** No network requests, no storage, no tracking. Only `mascote-kit/ai` talks to a service, the one you choose.
+- **Light.** About 50 kB gzipped on the web, with all 184 characters, both looks and all texts.
 
 ## Development
 
@@ -261,6 +385,14 @@ npm test
 npm run check    # types, tests, build and package check
 npm run images   # redraws the pictures of this page, needs Chrome
 ```
+
+## Support
+
+Mascote is free. If it made your app friendlier, you can buy me a coffee. Kávi would love one too.
+
+<a href="https://buymeacoffee.com/fecnysmith"><img src="docs/live/kavi.svg" width="96" alt="Kávi the mug, smiling"></a>
+
+**[buymeacoffee.com/fecnysmith](https://buymeacoffee.com/fecnysmith)**
 
 ## License
 

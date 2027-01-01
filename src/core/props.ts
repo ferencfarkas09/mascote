@@ -1,10 +1,10 @@
 import type { CharacterId } from './figures';
-import type { FormErrors, Frequency, Locale, Message, Mode, Mood, Position, Variant } from './types';
+import type { FormErrors, Frequency, Locale, Messages, Mode, Mood, Position, Variant } from './types';
 
 /** Everything that works the same on the web and in React Native. */
 export interface CommonProps {
-  /** One of the 80 characters, or `"random"`. @default "miu" */
-  character?: CharacterId | 'random';
+  /** One of the built-in characters, `"random"`, or the id of one you registered. @default "miu" */
+  character?: CharacterId | 'random' | (string & {});
   /** Body colour as hex. Defaults to the character's own colour. */
   color?: string;
   /** Accent colour as hex. Defaults to the character's own accent. */
@@ -17,8 +17,8 @@ export interface CommonProps {
   mode?: Mode;
   /** Width and height in pixels. @default 120 */
   size?: number;
-  /** Texts the figure can say, as many as you like. Defaults to the built-in greetings and cheers in `peek`. */
-  messages?: readonly Message[];
+  /** Texts the figure can say, as many as you like, or a list per language. Defaults to the built-in greetings and cheers in `peek`. */
+  messages?: Messages;
   /** One fixed text to say. Wins over `messages`. */
   message?: string;
   /** Language of the built-in texts and labels. @default "en" */

@@ -14,8 +14,8 @@ interface Seat {
 }
 
 type Place = [CharacterId, number, Mood];
-const BACK: Place[] = [['napi', 146, 'happy'], ['kocka', 138, 'idle'], ['fagyi', 146, 'happy'], ['csipi', 132, 'idle'], ['bip', 140, 'wave'], ['szuri', 146, 'wave'], ['rozi', 142, 'idle'], ['csili', 136, 'happy'], ['para', 132, 'wave']];
-const FRONT: Place[] = [['burgi', 172, 'happy'], ['rexi', 214, 'wave'], ['pandi', 182, 'idle'], ['miu', 226, 'wave'], ['turbi', 202, 'happy'], ['hopp', 210, 'surprised'], ['pofi', 176, 'happy']];
+const BACK: Place[] = [['napi', 146, 'happy'], ['buszi', 142, 'idle'], ['fagyi', 146, 'happy'], ['suni', 138, 'idle'], ['bip', 140, 'wave'], ['szuri', 146, 'wave'], ['rozi', 142, 'idle'], ['foci', 136, 'happy'], ['para', 132, 'wave']];
+const FRONT: Place[] = [['burgi', 172, 'happy'], ['rexi', 214, 'wave'], ['pandi', 182, 'idle'], ['miu', 226, 'wave'], ['turbi', 202, 'happy'], ['hopp', 210, 'surprised'], ['sefi', 182, 'happy']];
 const PLACES = [...BACK, ...FRONT];
 const HOP: Keyframe[] = [{ transform: 'none' }, { transform: 'translateY(-20%) rotate(-5deg)', easing: 'ease-in' }, { transform: 'scale(1.05, .93)' }, { transform: 'none' }];
 const EVERY = 3_400;
@@ -30,7 +30,7 @@ interface Props {
   onPick: (character: CharacterId) => void;
 }
 
-/** The team on its steps. Every few seconds someone ducks away and another of the 80 pops up. */
+/** The team on its steps. Every few seconds someone ducks away and another one pops up. */
 export function Crowd({ text, variant, inView, moving, onPick }: Props) {
   const [seats, setSeats] = useState<Seat[]>(() => PLACES.map(([who, , mood]) => ({ who, mood, turn: 0 })));
   const [watched, setWatched] = useState(false);

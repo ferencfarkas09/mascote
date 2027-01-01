@@ -89,4 +89,4 @@ export const figure = <Id extends string>(
   arms: Figure['arms'],
   layers: Layer[],
   options: FigureOptions,
-): Figure & { id: Id } => ({ id, name, kind, color, accent, face, arms, layers, ...options });
+): Figure & { id: Id; kind: Kind } => ({ id, name, kind, color, accent, face, arms, layers, ...options });

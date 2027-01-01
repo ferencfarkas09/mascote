@@ -2,6 +2,7 @@ import { useEffect, useInsertionEffect, useRef, useState } from 'react';
 import type { CSSProperties } from 'react';
 import { createPortal } from 'react-dom';
 import { errorText, isMovingOn } from '../core/errors';
+import { messagesIn } from '../core/messages';
 import { DEFAULTS, withDefaults } from '../core/props';
 import { textsFor } from '../core/templates';
 import { firstTarget, labelOf, layerParent, placeAt, revealField, watchField, whenLeft } from '../dom/fields';
@@ -42,8 +43,9 @@ const figureProps = ({ character, color, accent, variant, mood, size, locale, fo
 
 function InlineMode(props: ViewProps) {
   const { character, message, messages, animated, className, onDismiss, locale, size } = props;
-  const talks = message === undefined && Boolean(messages?.length);
-  const { said, next } = useTalk(messages, talks);
+  const texts = messagesIn(messages, locale);
+  const talks = message === undefined && Boolean(texts?.length);
+  const { said, next } = useTalk(texts, talks);
   const text = message ?? said?.text;
   const labels = textsFor(locale).labels;
   return (

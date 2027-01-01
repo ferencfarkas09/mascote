@@ -18,6 +18,7 @@ export default defineConfig([
       }
     },
   },
-  { ...shared, entry: { node: 'src/node/index.ts', element: 'src/element/index.ts' }, minify: true },
+  { ...shared, entry: { node: 'src/node/index.ts', element: 'src/element/index.ts', ai: 'src/ai/index.ts' }, minify: true },
+  { ...shared, format: ['esm'], dts: false, platform: 'node', entry: { cli: 'src/cli/index.ts' }, banner: { js: '#!/usr/bin/env node' }, minify: true },
   { ...shared, format: ['esm'], entry: { native: 'src/native/index.ts' }, external: ['react', 'react-native', 'react-native-svg'] },
 ]);
